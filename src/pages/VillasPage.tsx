@@ -4,6 +4,7 @@ import {
   Eye, SlidersHorizontal
 } from 'lucide-react';
 import { VILLAS_DATA, Villa, RESORT_CONTACT } from '../data/resortData';
+import { useLanguage } from '../context/LanguageContext';
 
 interface VillasPageProps {
   onSelectVillaForBooking: (villaId: string) => void;
@@ -16,6 +17,7 @@ export const VillasPage: React.FC<VillasPageProps> = ({
   onOpenVillaDetail,
   onNavigateHome
 }) => {
+  const { t } = useLanguage();
   const [selectedTier, setSelectedTier] = useState<string>('All');
   const [selectedCapacity, setSelectedCapacity] = useState<string>('All');
   const [sortBy, setSortBy] = useState<'recommended' | 'price-asc' | 'price-desc' | 'size-desc'>('recommended');
@@ -59,18 +61,21 @@ export const VillasPage: React.FC<VillasPageProps> = ({
           
           <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-[#d5c7a6]">
             <button onClick={onNavigateHome} className="hover:text-white transition">
-              Home
+              {t('হোম', 'Home')}
             </button>
             <span>/</span>
-            <span className="text-white">Our Villas</span>
+            <span className="text-white">{t('আমাদের ভিলা', 'Our Villas')}</span>
           </nav>
 
           <h1 className="hero-fluid-title font-serif font-normal text-white">
-            Our Villas &amp; Rates
+            {t('আমাদের ভিলা ও ভাড়ার তালিকা', 'Our Villas & Rates')}
           </h1>
 
           <p className="max-w-2xl mx-auto text-xs sm:text-sm text-[#cfc8bd] font-light leading-relaxed">
-            11 private luxury residences set within the natural Sal forest of Gazipur. Each villa features king ensuite bedrooms, sculpted marble staircases, and 24-hour open-air thermal jacuzzi access.
+            {t(
+              'গাজীপুরের প্রাকৃতিক শালবনের মাঝে ১১টি অনন্য প্রাইভেট লাক্সারি ভিলা। প্রতিটি ভিলায় রয়েছে কিং এনস্যুট বেডরুম, মার্বেল সিঁড়ি এবং ২৪ ঘণ্টা উন্মুক্ত হট জাকুজি সুবিধা।',
+              '11 private luxury residences set within the natural Sal forest of Gazipur. Each villa features king ensuite bedrooms, sculpted marble staircases, and 24-hour open-air thermal jacuzzi access.'
+            )}
           </p>
 
           <p className="text-[11px] text-[#8f887c]">
@@ -87,7 +92,7 @@ export const VillasPage: React.FC<VillasPageProps> = ({
             {/* Filter by Tier */}
             <div className="w-full lg:w-auto flex flex-wrap items-center gap-1.5 text-xs">
               <span className="text-charcoal-500 font-semibold mr-1 flex items-center gap-1">
-                <SlidersHorizontal className="w-3.5 h-3.5" /> Tier:
+                <SlidersHorizontal className="w-3.5 h-3.5" /> {t('ক্যাটাগরি:', 'Tier:')}
               </span>
               {['All', 'Royal', 'Presidential', 'Super Luxury', 'Luxury', 'Deluxe'].map((tier) => (
                 <button
@@ -99,7 +104,7 @@ export const VillasPage: React.FC<VillasPageProps> = ({
                       : 'bg-sand-100 text-charcoal-700 hover:bg-sand-200'
                   }`}
                 >
-                  {tier === 'Royal' ? 'Royal (5,000 sq ft)' : tier}
+                  {tier === 'All' ? t('সকল', 'All') : tier === 'Royal' ? 'Royal (5,000 sq ft)' : tier}
                 </button>
               ))}
             </div>
@@ -107,29 +112,29 @@ export const VillasPage: React.FC<VillasPageProps> = ({
             {/* Filter by Capacity & Sort */}
             <div className="w-full lg:w-auto flex flex-wrap items-center justify-between lg:justify-end gap-3 text-xs">
               <div className="flex items-center gap-1.5">
-                <span className="text-charcoal-500 font-medium">Party:</span>
+                <span className="text-charcoal-500 font-medium">{t('অতিথি সংখ্যা:', 'Party:')}</span>
                 <select
                   value={selectedCapacity}
                   onChange={(e) => setSelectedCapacity(e.target.value)}
                   className="bg-sand-100 border border-sand-300 rounded px-3 py-1.5 text-charcoal-800 focus:outline-none cursor-pointer"
                 >
-                  <option value="All">All Capacities</option>
-                  <option value="Family">Family (Up to 6–8)</option>
-                  <option value="Large Group">Large Group (Up to 10–12)</option>
+                  <option value="All">{t('সকল অতিথি সীমা', 'All Capacities')}</option>
+                  <option value="Family">{t('পরিবার (৬–৮ জন)', 'Family (Up to 6–8)')}</option>
+                  <option value="Large Group">{t('বড় গ্রুপ (১০–১২ জন)', 'Large Group (Up to 10–12)')}</option>
                 </select>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="text-charcoal-500 font-medium">Sort:</span>
+                <span className="text-charcoal-500 font-medium">{t('সর্ট:', 'Sort:')}</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
                   className="bg-sand-100 border border-sand-300 rounded px-3 py-1.5 text-charcoal-800 focus:outline-none cursor-pointer"
                 >
-                  <option value="recommended">Featured Order</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="size-desc">Largest Space</option>
+                  <option value="recommended">{t('নির্বাচিত ক্রম', 'Featured Order')}</option>
+                  <option value="price-asc">{t('ভাড়া: কম থেকে বেশি', 'Price: Low to High')}</option>
+                  <option value="price-desc">{t('ভাড়া: বেশি থেকে কম', 'Price: High to Low')}</option>
+                  <option value="size-desc">{t('সর্ববৃহৎ আয়তন', 'Largest Space')}</option>
                 </select>
               </div>
             </div>
@@ -138,7 +143,7 @@ export const VillasPage: React.FC<VillasPageProps> = ({
 
           <div className="mt-3 pt-3 border-t border-sand-200 flex items-center justify-between text-xs text-charcoal-500">
             <span>
-              Showing <strong className="text-forest-950 font-semibold">{filteredVillas.length}</strong> verified residences
+              {t('প্রদর্শিত হচ্ছে', 'Showing')} <strong className="text-forest-950 font-semibold">{filteredVillas.length}</strong> {t('টি অনুমোদিত ভিলা', 'verified residences')}
             </span>
             {(selectedTier !== 'All' || selectedCapacity !== 'All' || sortBy !== 'recommended') && (
               <button
@@ -149,7 +154,7 @@ export const VillasPage: React.FC<VillasPageProps> = ({
                 }}
                 className="text-forest-900 underline text-xs font-medium hover:text-gold-700"
               >
-                Reset Filters
+                {t('ফিল্টার রিসেট করুন', 'Reset Filters')}
               </button>
             )}
           </div>
@@ -204,11 +209,11 @@ export const VillasPage: React.FC<VillasPageProps> = ({
                   <div className="grid grid-cols-2 gap-2 text-xs text-charcoal-700 bg-sand-100 p-2.5 rounded mb-4">
                     <div className="flex items-center gap-1.5">
                       <Bed className="w-3.5 h-3.5 text-gold-600" />
-                      <span>{villa.bedrooms} Bedrooms</span>
+                      <span>{villa.bedrooms} {t('বেডরুম', 'Bedrooms')}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <Bath className="w-3.5 h-3.5 text-gold-600" />
-                      <span>{villa.bathrooms} Ensuite Baths</span>
+                      <span>{villa.bathrooms} {t('এনস্যুট বাথ', 'Ensuite Baths')}</span>
                     </div>
                   </div>
 
@@ -226,13 +231,19 @@ export const VillasPage: React.FC<VillasPageProps> = ({
               <div className="p-5 sm:p-6 pt-0">
                 <div className="pt-4 border-t border-sand-200 flex items-baseline justify-between mb-4">
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-charcoal-500 block">Nightly Rate</span>
+                    <span className="text-[10px] uppercase tracking-wider text-charcoal-500 block">
+                      {t('প্রতি রাতের ভাড়া', 'Nightly Rate')}
+                    </span>
                     <span className="font-serif text-2xl font-normal text-forest-950">
                       ৳{villa.pricePerNight.toLocaleString()}
                     </span>
-                    <span className="text-xs text-charcoal-500 font-sans font-normal"> / day</span>
+                    <span className="text-xs text-charcoal-500 font-sans font-normal">
+                      {t(' / দিন', ' / day')}
+                    </span>
                   </div>
-                  <span className="text-[11px] text-emerald-800 font-medium">Available</span>
+                  <span className="text-[11px] text-emerald-800 font-medium">
+                    {t('উপলব্ধ', 'Available')}
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -241,14 +252,14 @@ export const VillasPage: React.FC<VillasPageProps> = ({
                     className="py-2.5 px-3 border border-sand-400 text-charcoal-800 hover:bg-sand-100 text-xs font-medium rounded transition flex items-center justify-center gap-1"
                   >
                     <Eye className="w-3.5 h-3.5" />
-                    <span>Details</span>
+                    <span>{t('বিস্তারিত', 'Details')}</span>
                   </button>
 
                   <button
                     onClick={() => onSelectVillaForBooking(villa.id)}
                     className="py-2.5 px-3 bg-[#D4AF37] hover:bg-[#c59d5f] text-forest-950 text-xs font-semibold uppercase tracking-wider rounded transition shadow-xs text-center"
                   >
-                    Book Now
+                    {t('বুকিং করুন', 'Book Now')}
                   </button>
                 </div>
               </div>

@@ -1,8 +1,11 @@
 import React from 'react';
 import { MessageSquare } from 'lucide-react';
 import { RESORT_CONTACT } from '../data/resortData';
+import { useLanguage } from '../context/LanguageContext';
 
 export const WhatsAppConcierge: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
     <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-30 pointer-events-auto">
       <a
@@ -13,7 +16,9 @@ export const WhatsAppConcierge: React.FC = () => {
         aria-label="Contact Kaalmegha Concierge on WhatsApp"
       >
         <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" />
-        <span className="text-[11px] sm:text-xs font-medium tracking-wide">Concierge</span>
+        <span className="text-[11px] sm:text-xs font-medium tracking-wide">
+          {t('কনসিয়ার্জ', 'Concierge')}
+        </span>
       </a>
     </div>
   );

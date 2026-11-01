@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { DemoNoticeBanner } from './components/DemoNoticeBanner';
 import { WhatsAppConcierge } from './components/WhatsAppConcierge';
 import { VillaDetailModal } from './components/VillaDetailModal';
 import { HomePage } from './pages/HomePage';
 import { VillasPage } from './pages/VillasPage';
 import { BookingSimulatorPage } from './pages/BookingSimulatorPage';
 import { Villa } from './data/resortData';
+import { LanguageProvider } from './context/LanguageContext';
 
-export const App: React.FC = () => {
+export const AppContent: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<'home' | 'villas' | 'booking'>('home');
   const [selectedVillaIdForBooking, setSelectedVillaIdForBooking] = useState<string>('royal-villa-1');
   const [initialBookingData, setInitialBookingData] = useState<{
@@ -46,10 +46,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-sand-100 text-charcoal-800 font-sans selection:bg-gold-500 selection:text-white">
-      {/* 1. Client Presentation Banner */}
-      <DemoNoticeBanner />
-
-      {/* 2. Sticky Luxury Navigation */}
+      {/* Sticky Luxury Navigation */}
       <Navbar
         currentPage={currentPage}
         onNavigate={handleNavigate}
@@ -96,6 +93,14 @@ export const App: React.FC = () => {
         onSelectVilla={(villaId) => handleSelectVillaForBooking(villaId)}
       />
     </div>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 };
 

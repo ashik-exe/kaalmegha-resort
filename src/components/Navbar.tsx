@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, MapPin, Menu, X, Calendar, User, UserPlus, Info } from 'lucide-react';
 import { RESORT_CONTACT } from '../data/resortData';
+import { useLanguage } from '../context/LanguageContext';
 
 interface NavbarProps {
   currentPage: 'home' | 'villas' | 'booking';
@@ -8,6 +9,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
+  const { language, setLanguage, toggleLanguage, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [authModalType, setAuthModalType] = useState<'login' | 'register' | null>(null);
@@ -34,15 +36,40 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           <div className="flex items-center space-x-6">
             <div className="flex items-center space-x-1.5">
               <MapPin className="w-3.5 h-3.5 text-gold-400 shrink-0" />
-              <span>Resort: Talepabad, Kalmegha — Gazipur</span>
+              <span>{t('রিসোর্ট: তালেপাবাদ, কালমেঘা — গাজীপুর', 'Resort: Talepabad, Kalmegha — Gazipur')}</span>
             </div>
             <div className="hidden xl:flex items-center space-x-1.5 text-[#91897c]">
               <span>&bull;</span>
-              <span>Head Office: House 10/C, Rd 95, Gulshan-2, Dhaka</span>
+              <span>{t('হেড অফিস: বাড়ি ১০/সি, রোড ৯৫, গুলশান-২, ঢাকা', 'Head Office: House 10/C, Rd 95, Gulshan-2, Dhaka')}</span>
             </div>
           </div>
 
           <div className="flex items-center space-x-5">
+            {/* Top Bar Language Switcher */}
+            <div className="flex items-center space-x-1.5 text-xs bg-white/5 px-2 py-0.5 rounded border border-white/10">
+              <button
+                onClick={() => setLanguage('bn')}
+                className={`px-1.5 py-0.5 rounded transition ${
+                  language === 'bn' ? 'text-gold-400 font-bold' : 'text-[#91897c] hover:text-white'
+                }`}
+                aria-label="বাংলা ভাষায় দেখুন"
+              >
+                বাংলা
+              </button>
+              <span className="text-white/20">|</span>
+              <button
+                onClick={() => setLanguage('en')}
+                className={`px-1.5 py-0.5 rounded transition ${
+                  language === 'en' ? 'text-gold-400 font-bold' : 'text-[#91897c] hover:text-white'
+                }`}
+                aria-label="View in English"
+              >
+                EN
+              </button>
+            </div>
+
+            <span className="text-white/10">|</span>
+
             <a
               href={`tel:${RESORT_CONTACT.primaryPhone}`}
               className="flex items-center space-x-1.5 text-sand-100 hover:text-gold-400 transition"
@@ -60,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 className="flex items-center space-x-1 hover:text-white transition"
               >
                 <User className="w-3 h-3 text-gold-400/80" />
-                <span>Login</span>
+                <span>{t('লগইন', 'Login')}</span>
               </button>
               <span className="text-white/20">/</span>
               <button
@@ -68,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 className="flex items-center space-x-1 hover:text-white transition"
               >
                 <UserPlus className="w-3 h-3 text-gold-400/80" />
-                <span>Register</span>
+                <span>{t('রেজিস্টার', 'Register')}</span>
               </button>
             </div>
           </div>
@@ -109,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   : 'hover:text-white'
               }`}
             >
-              Home
+              {t('হোম', 'Home')}
             </button>
 
             <button
@@ -120,64 +147,74 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   : 'hover:text-white'
               }`}
             >
-              Our Villas
+              {t('আমাদের ভিলা', 'Our Villas')}
             </button>
 
             <button
               onClick={() => handleNavClick('home', 'amenities')}
               className="hover:text-white transition-colors py-1"
             >
-              Amenities
+              {t('সুবিধাসমূহ', 'Amenities')}
             </button>
 
             <button
               onClick={() => handleNavClick('home', 'food')}
               className="hover:text-white transition-colors py-1"
             >
-              Food
+              {t('খাবার ও ডাইনিং', 'Food')}
             </button>
 
             <button
               onClick={() => handleNavClick('home', 'events')}
               className="hover:text-white transition-colors py-1"
             >
-              Events
+              {t('ইভেন্টস', 'Events')}
             </button>
 
             <button
               onClick={() => handleNavClick('home', 'lifestyles')}
               className="hover:text-white transition-colors py-1"
             >
-              Life Styles
+              {t('লাইফস্টাইল', 'Life Styles')}
             </button>
 
             <button
               onClick={() => handleNavClick('home', 'gallery')}
               className="hover:text-white transition-colors py-1"
             >
-              Gallery
+              {t('গ্যালারি', 'Gallery')}
             </button>
 
             <button
               onClick={() => handleNavClick('home', 'location')}
               className="hover:text-white transition-colors py-1"
             >
-              Location
+              {t('লোকেশন', 'Location')}
             </button>
           </div>
 
-          {/* Book Now Button & Mobile Toggle */}
-          <div className="flex items-center space-x-3">
+          {/* Book Now Button, Language Switcher & Mobile Toggle */}
+          <div className="flex items-center space-x-2.5">
+            <button
+              onClick={toggleLanguage}
+              className="px-2.5 py-1.5 text-xs font-medium rounded border border-white/20 text-[#e4ded5] hover:text-white hover:border-gold-400 transition flex items-center gap-1"
+              aria-label={language === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}
+            >
+              <span className="text-[11px] font-semibold text-gold-400">
+                {language === 'bn' ? 'English' : 'বাংলা'}
+              </span>
+            </button>
+
             <button
               onClick={() => handleNavClick('booking')}
-              className={`inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-sm transition-colors ${
+              className={`inline-flex items-center justify-center px-4 sm:px-5 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-sm transition-colors ${
                 currentPage === 'booking'
                   ? 'bg-white text-forest-950 font-bold'
                   : 'bg-[#D4AF37] hover:bg-[#c59d5f] text-forest-950'
               }`}
             >
               <Calendar className="w-3.5 h-3.5 mr-1.5" />
-              <span>Book Now</span>
+              <span>{t('বুকিং করুন', 'Book Now')}</span>
             </button>
 
             <button
@@ -194,13 +231,38 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-[#101712] border-t border-white/10 px-5 pt-4 pb-6 space-y-2 text-xs">
+            {/* Mobile Language Switcher */}
+            <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/10">
+              <span className="text-[11px] uppercase tracking-wider text-[#9a9284]">
+                {t('ভাষা নির্বাচন:', 'Language:')}
+              </span>
+              <div className="flex items-center space-x-1.5 text-xs bg-white/5 px-2 py-1 rounded border border-white/10">
+                <button
+                  onClick={() => setLanguage('bn')}
+                  className={`px-2 py-0.5 rounded transition ${
+                    language === 'bn' ? 'bg-[#D4AF37] text-forest-950 font-bold' : 'text-[#cfc8bd]'
+                  }`}
+                >
+                  বাংলা
+                </button>
+                <button
+                  onClick={() => setLanguage('en')}
+                  className={`px-2 py-0.5 rounded transition ${
+                    language === 'en' ? 'bg-[#D4AF37] text-forest-950 font-bold' : 'text-[#cfc8bd]'
+                  }`}
+                >
+                  English
+                </button>
+              </div>
+            </div>
+
             <button
               onClick={() => handleNavClick('home')}
               className={`block w-full text-left py-2 px-3 rounded uppercase tracking-wider ${
                 currentPage === 'home' ? 'bg-white/10 text-white font-semibold' : 'text-[#cfc8bd]'
               }`}
             >
-              Home
+              {t('হোম', 'Home')}
             </button>
             <button
               onClick={() => handleNavClick('villas')}
@@ -208,43 +270,43 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 currentPage === 'villas' ? 'bg-white/10 text-white font-semibold' : 'text-[#cfc8bd]'
               }`}
             >
-              Our Villas
+              {t('আমাদের ভিলা', 'Our Villas')}
             </button>
             <button
               onClick={() => handleNavClick('home', 'amenities')}
               className="block w-full text-left py-2 px-3 rounded uppercase tracking-wider text-[#cfc8bd] hover:text-white"
             >
-              Amenities
+              {t('সুবিধাসমূহ', 'Amenities')}
             </button>
             <button
               onClick={() => handleNavClick('home', 'food')}
               className="block w-full text-left py-2 px-3 rounded uppercase tracking-wider text-[#cfc8bd] hover:text-white"
             >
-              Food
+              {t('খাবার ও ডাইনিং', 'Food')}
             </button>
             <button
               onClick={() => handleNavClick('home', 'events')}
               className="block w-full text-left py-2 px-3 rounded uppercase tracking-wider text-[#cfc8bd] hover:text-white"
             >
-              Events
+              {t('ইভেন্টস', 'Events')}
             </button>
             <button
               onClick={() => handleNavClick('home', 'lifestyles')}
               className="block w-full text-left py-2 px-3 rounded uppercase tracking-wider text-[#cfc8bd] hover:text-white"
             >
-              Life Styles
+              {t('লাইফস্টাইল', 'Life Styles')}
             </button>
             <button
               onClick={() => handleNavClick('home', 'gallery')}
               className="block w-full text-left py-2 px-3 rounded uppercase tracking-wider text-[#cfc8bd] hover:text-white"
             >
-              Gallery
+              {t('গ্যালারি', 'Gallery')}
             </button>
             <button
               onClick={() => handleNavClick('home', 'location')}
               className="block w-full text-left py-2 px-3 rounded uppercase tracking-wider text-[#cfc8bd] hover:text-white"
             >
-              Location & Contact
+              {t('অবস্থান ও যোগাযোগ', 'Location & Contact')}
             </button>
 
             <div className="pt-3 border-t border-white/10 text-[11px] text-[#9a9284] space-y-2">
@@ -256,7 +318,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   }}
                   className="text-sand-100 hover:text-white"
                 >
-                  Login
+                  {t('লগইন', 'Login')}
                 </button>
                 <span>&bull;</span>
                 <button
@@ -266,12 +328,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   }}
                   className="text-sand-100 hover:text-white"
                 >
-                  Register
+                  {t('রেজিস্টার', 'Register')}
                 </button>
               </div>
               <div className="px-3">
                 <p className="text-white font-mono">{RESORT_CONTACT.primaryPhone}</p>
-                <p>Talepabad, Kalmegha — Gazipur</p>
+                <p>{t('তালেপাবাদ, কালমেঘা — গাজীপুর', 'Talepabad, Kalmegha — Gazipur')}</p>
               </div>
             </div>
           </div>
@@ -299,21 +361,27 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             <div className="flex items-center gap-2 text-forest-900 mb-2">
               <Info className="w-5 h-5 text-gold-600" />
               <h3 className="font-serif text-lg font-bold">
-                {authModalType === 'login' ? 'Member Login' : 'Guest Registration'}
+                {authModalType === 'login' ? t('মেম্বার লগইন', 'Member Login') : t('গেস্ট রেজিস্ট্রেশন', 'Guest Registration')}
               </h3>
             </div>
             <p className="text-xs text-charcoal-600 leading-relaxed mb-4">
-              This is a presentation demo. Guest login and corporate member accounts connect directly to Kaalmegha's PMS database in production.
+              {t(
+                'এটি একটি প্রেজেন্টেশন ডেমো। প্রোডাকশনে গেস্ট লগইন এবং কর্পোরেট মেম্বার অ্যাকাউন্ট সরাসরি কালমেঘার পিএমএস ডেটাবেজের সাথে যুক্ত থাকে।',
+                'This is a presentation demo. Guest login and corporate member accounts connect directly to Kaalmegha\'s PMS database in production.'
+              )}
             </p>
             <p className="text-xs text-charcoal-600 mb-6 bg-sand-100 p-3 rounded border border-sand-200">
-              To test the redesigned reservation experience, please proceed to <strong>Book Now</strong>.
+              {t(
+                'নতুন রিজার্ভেশন অভিজ্ঞতা পরীক্ষা করতে অনুগ্রহ করে বুকিং করুন-এ যান।',
+                'To test the redesigned reservation experience, please proceed to Book Now.'
+              )}
             </p>
             <div className="flex justify-end gap-2 text-xs">
               <button
                 onClick={() => setAuthModalType(null)}
                 className="px-4 py-2 border border-sand-300 rounded text-charcoal-700 hover:bg-sand-100"
               >
-                Close
+                {t('বন্ধ করুন', 'Close')}
               </button>
               <button
                 onClick={() => {
@@ -322,7 +390,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 }}
                 className="px-4 py-2 bg-forest-900 text-white rounded font-medium hover:bg-forest-950"
               >
-                Go to Book Now
+                {t('বুকিং-এ যান', 'Go to Book Now')}
               </button>
             </div>
           </div>

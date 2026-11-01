@@ -8,6 +8,7 @@ import {
   VILLAS_DATA, AUTHENTIC_FOOD_MENUS, RESORT_CONTACT, 
   Villa, DiningMenuItem 
 } from '../data/resortData';
+import { useLanguage } from '../context/LanguageContext';
 
 interface BookingSimulatorProps {
   initialVillaId?: string;
@@ -63,6 +64,7 @@ export const BookingSimulatorPage: React.FC<BookingSimulatorProps> = ({
   onNavigateHome,
   onNavigateVillas
 }) => {
+  const { t } = useLanguage();
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
 
   // Form Selections
@@ -149,27 +151,30 @@ export const BookingSimulatorPage: React.FC<BookingSimulatorProps> = ({
           
           <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-[#a8a196]">
             <button onClick={onNavigateHome} className="hover:text-white transition">
-              Home
+              {t('হোম', 'Home')}
             </button>
             <span>/</span>
-            <span className="text-white">Book Now (Simulator)</span>
+            <span className="text-white">{t('বুকিং সিমুলেটর', 'Book Now (Simulator)')}</span>
           </nav>
 
           <h1 className="font-serif text-3xl sm:text-4xl font-normal text-white">
-            Book Your Stay at Kaalmegha
+            {t('কালমেঘায় আপনার থাকার বুকিং করুন', 'Book Your Stay at Kaalmegha')}
           </h1>
 
           <p className="max-w-xl mx-auto text-xs text-[#cfc8bd] font-light leading-relaxed">
-            Select dates, choose your villa, and review verified pricing with Kaalmegha's official 10% Service &amp; 15% VAT terms.
+            {t(
+              'তারিখ নির্বাচন করুন, পছন্দের ভিলা বেছে নিন এবং ১০% সার্ভিস চার্জ ও ১৫% ভ্যাটসহ সঠিক মূল্য দেখুন।',
+              'Select dates, choose your villa, and review verified pricing with Kaalmegha\'s official 10% Service & 15% VAT terms.'
+            )}
           </p>
 
           {/* Clean Stepper */}
           {!isConfirmed && (
             <div className="flex items-center justify-center gap-3 sm:gap-6 pt-5 text-xs">
               {[
-                { step: 1, label: '1. Dates & Villa' },
-                { step: 2, label: '2. Food & Amenities' },
-                { step: 3, label: '3. Reservation Voucher' }
+                { step: 1, label: t('১. তারিখ ও ভিলা', '1. Dates & Villa') },
+                { step: 2, label: t('২. খাবার ও সুবিধাসমূহ', '2. Food & Amenities') },
+                { step: 3, label: t('৩. রিজার্ভেশন ভাউচার', '3. Reservation Voucher') }
               ].map((item) => (
                 <div key={item.step} className="flex items-center gap-2">
                   <span
@@ -654,62 +659,66 @@ export const BookingSimulatorPage: React.FC<BookingSimulatorProps> = ({
             {/* Live Ledger Summary */}
             <div className="lg:col-span-4 bg-[#14221a] text-[#cfc8bd] rounded p-5 border border-white/10 space-y-4 text-xs sticky top-24">
               <div>
-                <span className="text-[10px] uppercase text-[#a8a196] block">Reservation Summary</span>
+                <span className="text-[10px] uppercase text-[#a8a196] block">
+                  {t('রিজার্ভেশন সারাংশ', 'Reservation Summary')}
+                </span>
                 <h3 className="font-serif text-lg font-normal text-white mt-0.5">{selectedVilla.name}</h3>
                 <p className="text-[11px] text-[#8f887c]">{selectedVilla.size} &bull; {selectedVilla.capacity}</p>
               </div>
 
               <div className="p-2.5 rounded bg-[#101712] border border-white/5 space-y-1 text-[11px]">
                 <div className="flex justify-between">
-                  <span className="text-[#8f887c]">Dates:</span>
+                  <span className="text-[#8f887c]">{t('তারিখ:', 'Dates:')}</span>
                   <span className="text-white">{checkInDate} to {checkOutDate}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#8f887c]">Nights:</span>
-                  <span className="text-gold-400">{calculatedNights} {calculatedNights === 1 ? 'Night' : 'Nights'}</span>
+                  <span className="text-[#8f887c]">{t('সময়সীমা:', 'Nights:')}</span>
+                  <span className="text-gold-400">
+                    {calculatedNights} {t('রাত', calculatedNights === 1 ? 'Night' : 'Nights')}
+                  </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#8f887c]">Guests:</span>
-                  <span className="text-white">{guestCount} Guests</span>
+                  <span className="text-[#8f887c]">{t('অতিথি:', 'Guests:')}</span>
+                  <span className="text-white">{guestCount} {t('জন', 'Guests')}</span>
                 </div>
               </div>
 
               <div className="space-y-1.5 border-t border-white/10 pt-3 text-[11px]">
                 <div className="flex justify-between">
-                  <span>Villa Rent:</span>
+                  <span>{t('ভিলা ভাড়া:', 'Villa Rent:')}</span>
                   <span className="font-mono text-white">৳{villaRentTotal.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Food Package ({selectedMenu.tierName}):</span>
+                  <span>{t('খাবার প্যাকেজ:', 'Food Package:')} ({selectedMenu.tierName}):</span>
                   <span className="font-mono text-white">৳{foodPackageRate.toLocaleString()}</span>
                 </div>
                 {addOnsTotal > 0 && (
                   <div className="flex justify-between">
-                    <span>Activities:</span>
+                    <span>{t('অ্যাক্টিভিটিজ:', 'Activities:')}</span>
                     <span className="font-mono text-white">৳{addOnsTotal.toLocaleString()}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-[#8f887c]">
-                  <span>10% Service on Rent:</span>
+                  <span>{t('১০% সার্ভিস চার্জ:', '10% Service on Rent:')}</span>
                   <span className="font-mono">৳{serviceCharge.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-[#8f887c]">
-                  <span>15% VAT on Rent:</span>
+                  <span>{t('১৫% ভ্যাট:', '15% VAT on Rent:')}</span>
                   <span className="font-mono">৳{vatOnRent.toLocaleString()}</span>
                 </div>
                 <div className="border-t border-white/10 pt-2 flex justify-between font-serif text-sm font-bold text-white">
-                  <span>Total Amount:</span>
+                  <span>{t('সর্বমোট পরিমাণ:', 'Total Amount:')}</span>
                   <span className="font-mono text-gold-400">৳{grandTotal.toLocaleString()}</span>
                 </div>
                 <div className="p-2 bg-white/5 rounded flex justify-between text-[11px] text-gold-300 mt-2">
-                  <span>50% Advance Deposit:</span>
+                  <span>{t('৫০% অগ্রিম বুকিং ডিপোজিট:', '50% Advance Deposit:')}</span>
                   <span className="font-mono font-bold">৳{advanceDepositDue.toLocaleString()} BDT</span>
                 </div>
               </div>
 
               <div className="pt-2 border-t border-white/10 text-[10px] text-[#8f887c]">
-                <p>Hotline: {RESORT_CONTACT.primaryPhone}</p>
-                <p>{RESORT_CONTACT.terms.ratesPolicy}</p>
+                <p>{t('হটলাইন:', 'Hotline:')} {RESORT_CONTACT.primaryPhone}</p>
+                <p>{t('সকল রেট ভ্যাট ও সার্ভিস চার্জ সাপেক্ষ।', RESORT_CONTACT.terms.ratesPolicy)}</p>
               </div>
             </div>
 
