@@ -23,6 +23,7 @@ export function BookingFlow() {
   const [requests, setRequests] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [reference, setReference] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -60,19 +61,46 @@ export function BookingFlow() {
   const label = (value: string | number) =>
     locale === "bn" ? bnDigits(value) : String(value);
 
-  const submit = (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (nights < 1) {
       setError(pick(BOOKING.invalid, locale));
       return;
     }
     setError(null);
-    const stamp = new Date();
-    const ref = `KM-${stamp.getFullYear()}-${String(stamp.getMonth() + 1).padStart(2, "0")}${String(
-      stamp.getDate(),
-    ).padStart(2, "0")}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-    setReference(ref);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setSending(true);
+    try {
+      const response = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          villaId,
+          checkIn,
+          checkOut,
+          guests: Number(guests),
+          name,
+          phone,
+          email,
+          requests,
+        }),
+      });
+      const data = (await response.json()) as {
+        ok: boolean;
+        error?: string;
+        booking?: { reference: string };
+      };
+      if (!response.ok || !data.ok || !data.booking) {
+        setError(data.error ?? pick(BOOKING.sendError, locale));
+        setSending(false);
+        return;
+      }
+      setReference(data.booking.reference);
+      setSending(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      setError(pick(BOOKING.sendError, locale));
+      setSending(false);
+    }
   };
 
   if (reference) {
@@ -341,9 +369,11 @@ export function BookingFlow() {
 
           <button
             type="submit"
-            className={cn("btn btn-linen mt-6 w-full", nights < 1 && "opacity-70")}
+            disabled={sending}
+            aria-busy={sending}
+            className={cn("btn btn-linen mt-6 w-full", (nights < 1 || sending) && "opacity-70")}
           >
-            {pick(BOOKING.submit, locale)}
+            {sending ? pick(BOOKING.sending, locale) : pick(BOOKING.submit, locale)}
             <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
           </button>
 
