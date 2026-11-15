@@ -135,10 +135,10 @@ export function Header() {
               )}
             </button>
 
-            <a href="#booking" className="btn btn-linen ml-1 hidden h-10 min-h-0 px-5 text-[0.8125rem] lg:inline-flex">
+            <Link href="/booking" className="btn btn-linen ml-1 hidden h-10 min-h-0 px-5 text-[0.8125rem] lg:inline-flex">
               {pick(HEADER.book, locale)}
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -241,14 +241,14 @@ export function Header() {
               </div>
               <div className="mt-5 flex items-center justify-between gap-4">
                 <p className="caption opacity-55">{pick(HEADER.menuNote, locale)}</p>
-                <a
-                  href="#booking"
+                <Link
+                  href="/booking"
                   onClick={() => setOpen(false)}
                   className="btn btn-linen min-h-0 h-11 px-5 text-[0.8125rem]"
                 >
                   {pick(HEADER.book, locale)}
                   <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
-                </a>
+                </Link>
               </div>
             </div>
           </motion.div>

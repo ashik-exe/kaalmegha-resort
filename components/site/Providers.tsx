@@ -15,17 +15,25 @@ type UiContextValue = {
 const UiContext = createContext<UiContextValue | null>(null);
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  // Server renders English; a stored preference is applied on mount.
+  // English is the default surface. Bengali is opt-in and persists.
   const [locale, setLocaleState] = useState<Locale>("en");
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     try {
+      // A shared link may pin the language: /?lang=en
+      const param = new URLSearchParams(window.location.search).get("lang");
       const storedLocale = window.localStorage.getItem("km-locale");
-      if (storedLocale === "bn" || storedLocale === "en") {
-        setLocaleState(storedLocale);
-        document.documentElement.lang = storedLocale;
-      }
+      const next =
+        param === "en" || param === "bn"
+          ? param
+          : storedLocale === "en" || storedLocale === "bn"
+            ? storedLocale
+            : "en";
+      setLocaleState(next);
+      document.documentElement.lang = next;
+      if (param === "en" || param === "bn") window.localStorage.setItem("km-locale", next);
+
       const storedTheme = window.localStorage.getItem("km-theme");
       if (storedTheme === "dark") setTheme("dark");
     } catch {

@@ -205,7 +205,7 @@ export function Hero() {
             {...rise(0.54)}
             className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-7"
           >
-            <a href="#booking" className="btn btn-linen w-full sm:w-auto">
+            <a href="/booking" className="btn btn-linen w-full sm:w-auto">
               {pick(HERO.primaryCta, locale)}
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
             </a>
