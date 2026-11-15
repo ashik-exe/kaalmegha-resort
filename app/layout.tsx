@@ -33,7 +33,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('km-theme');if(t==='dark'){document.documentElement.dataset.theme='dark';}var l=localStorage.getItem('km-locale');if(l==='bn'){document.documentElement.lang='bn';}}catch(e){}})();`;
+const themeScript = `(function(){try{var l=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('km-locale');var v=(l==='en'||l==='bn')?l:((s==='en'||s==='bn')?s:'en');document.documentElement.lang=v;if(l==='en'||l==='bn'){localStorage.setItem('km-locale',v);}var t=localStorage.getItem('km-theme');if(t==='dark'){document.documentElement.dataset.theme='dark';}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
