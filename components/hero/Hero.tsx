@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { HERO, pick } from "@/lib/content";
 import { useUi } from "@/components/site/Providers";
 
@@ -30,11 +30,11 @@ function BookingBar() {
   return (
     <form
       onSubmit={submit}
-      className="mt-9 hidden max-w-[960px] grid-cols-[1.1fr_1.1fr_0.85fr_auto] items-center rounded-[20px] bg-[#f7f3ea] p-2 pl-6 text-[#16201b] shadow-[0_24px_60px_-24px_rgba(4,12,8,0.65)] md:grid"
+      className="hidden w-full grid-cols-[1.05fr_1.05fr_0.8fr_auto] items-stretch rounded-[18px] border border-[#e6dfd1] bg-[#fcfbf8] text-[#16211b] shadow-[0_30px_70px_-30px_rgba(4,12,8,0.7)] md:grid"
       aria-label={pick(HERO.submit, locale)}
     >
-      <label className="flex flex-col gap-1.5 py-1.5 pr-5">
-        <span className="eyebrow text-[0.5625rem] tracking-[0.16em] text-[#16201b]/55">
+      <label className="flex flex-col gap-1.5 px-6 py-4">
+        <span className="eyebrow text-[0.5625rem] tracking-[0.16em] text-[#16211b]/60">
           {pick(HERO.checkIn, locale)}
         </span>
         <input
@@ -46,8 +46,8 @@ function BookingBar() {
         />
       </label>
 
-      <label className="line-soft flex flex-col gap-1.5 border-l py-1.5 pl-5 pr-5">
-        <span className="eyebrow text-[0.5625rem] tracking-[0.16em] text-[#16201b]/55">
+      <label className="flex flex-col gap-1.5 border-l border-[#16211b]/12 px-6 py-4">
+        <span className="eyebrow text-[0.5625rem] tracking-[0.16em] text-[#16211b]/60">
           {pick(HERO.checkOut, locale)}
         </span>
         <input
@@ -59,8 +59,8 @@ function BookingBar() {
         />
       </label>
 
-      <label className="line-soft flex flex-col gap-1.5 border-l py-1.5 pl-5 pr-5">
-        <span className="eyebrow text-[0.5625rem] tracking-[0.16em] text-[#16201b]/55">
+      <label className="flex flex-col gap-1.5 border-l border-[#16211b]/12 px-6 py-4">
+        <span className="eyebrow text-[0.5625rem] tracking-[0.16em] text-[#16211b]/60">
           {pick(HERO.guests, locale)}
         </span>
         <select
@@ -77,10 +77,21 @@ function BookingBar() {
         </select>
       </label>
 
-      <button type="submit" className="btn btn-primary">
-        {pick(HERO.submit, locale)}
-        <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
-      </button>
+      <div className="flex items-center p-2">
+        <button type="submit" className="btn btn-primary h-full min-h-[52px] px-6">
+          {pick(HERO.submit, locale)}
+          <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
+        </button>
+      </div>
+
+      <div className="col-span-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-[#16211b]/10 px-6 py-2.5">
+        <p className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-[#16211b]/55">
+          {pick(HERO.checkNote, locale)}
+        </p>
+        <p className="num text-[0.625rem] font-medium uppercase tracking-[0.14em] text-[#16211b]/45">
+          +880 1766 668475
+        </p>
+      </div>
     </form>
   );
 }
@@ -115,13 +126,13 @@ export function Hero() {
           <picture>
           <source
             media="(min-width: 768px)"
-            srcSet="/media/hero-forest-900.webp 900w, /media/hero-forest-1200.webp 1200w, /media/hero-forest-1600.webp 1600w"
+            srcSet="/media/hero-forest-900.webp 900w, /media/hero-forest-1200.webp 1200w, /media/hero-forest-1470.webp 1470w"
             sizes="100vw"
             type="image/webp"
           />
           <source
             media="(min-width: 768px)"
-            srcSet="/media/hero-forest-900.jpg 900w, /media/hero-forest-1200.jpg 1200w, /media/hero-forest.jpg 1600w"
+            srcSet="/media/hero-forest-900.jpg 900w, /media/hero-forest-1200.jpg 1200w, /media/hero-forest.jpg 1470w"
             sizes="100vw"
           />
           <source
@@ -135,7 +146,7 @@ export function Hero() {
             sizes="100vw"
             alt={pick(HERO.imageAlt, locale)}
             width={800}
-            height={800}
+            height={792}
             fetchPriority="high"
             className="h-full w-full object-cover object-[50%_45%] md:object-center"
           />
@@ -146,19 +157,23 @@ export function Hero() {
       {/* Legibility scrim — weighted to the left, where the type sits. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(100deg,rgba(8,18,13,0.84)_0%,rgba(8,18,13,0.52)_38%,rgba(8,18,13,0.08)_70%,rgba(8,18,13,0.2)_100%)] md:block"
+        className="absolute inset-0 bg-[linear-gradient(100deg,rgba(7,16,11,0.86)_0%,rgba(8,18,12,0.5)_38%,rgba(10,20,13,0.06)_70%,rgba(10,20,13,0.24)_100%)] md:block"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(8,18,13,0.94)_0%,rgba(8,18,13,0.74)_36%,rgba(8,18,13,0.3)_66%,rgba(8,18,13,0)_88%)] md:hidden"
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,16,11,0.95)_0%,rgba(8,18,12,0.74)_36%,rgba(9,19,13,0.28)_66%,rgba(9,19,13,0)_88%)] md:hidden"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-[#08120d]/80 via-[#08120d]/20 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#07100b]/86 via-[#0a1610]/22 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#08120d]/55 to-transparent"
+        className="absolute inset-0 bg-[radial-gradient(120%_85%_at_2%_100%,rgba(154,107,50,0.22),rgba(154,107,50,0)_58%)] mix-blend-soft-light"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[42%] bg-[linear-gradient(to_bottom,rgba(8,17,12,0.56)_0%,rgba(8,17,12,0.30)_38%,rgba(8,17,12,0.08)_70%,transparent_100%)]"
       />
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-shell flex-col justify-end px-5 pb-7 pt-32 md:px-8 lg:px-10 lg:pb-10">
@@ -201,29 +216,28 @@ export function Hero() {
             ))}
           </motion.ul>
 
-          <motion.div
-            {...rise(0.54)}
-            className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-7"
-          >
-            <a href="/booking" className="btn btn-linen w-full sm:w-auto">
-              {pick(HERO.primaryCta, locale)}
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
-            </a>
-            <a href="#villas" className="link-quiet justify-center text-[#f0e9dc] sm:justify-start">
+          <motion.div {...rise(0.54)} className="mt-8">
+            <a href="#villas" className="link-quiet group text-[#f2ebdc]">
               {pick(HERO.secondaryCta, locale)}
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              <ArrowDown
+                className="h-4 w-4 transition-transform duration-500 ease-luxe group-hover:translate-y-0.5"
+                strokeWidth={1.5}
+              />
             </a>
           </motion.div>
         </div>
 
-        <motion.div {...rise(0.64)}>
+        <motion.div {...rise(0.64)} className="mt-10 w-full md:mt-12">
           <BookingBar />
-          <p className="mt-3 hidden max-w-[960px] text-right text-[0.6875rem] tracking-[0.06em] text-[#e9e2d4]/60 md:block">
-            {pick(HERO.checkNote, locale)}
-          </p>
-          <p className="mt-5 text-[0.6875rem] uppercase tracking-[0.14em] text-[#e9e2d4]/60 md:hidden">
-            {pick(HERO.checkNote, locale)}
-          </p>
+          <div className="mt-8 md:hidden">
+            <a href="/booking" className="btn btn-linen w-full justify-center">
+              {pick(HERO.primaryCta, locale)}
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+            </a>
+            <p className="mt-3 text-center text-[0.6875rem] uppercase tracking-[0.14em] text-[#e9e2d4]/65">
+              {pick(HERO.checkNote, locale)}
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>

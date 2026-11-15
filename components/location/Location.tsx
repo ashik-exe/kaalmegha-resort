@@ -16,18 +16,18 @@ export function Location() {
     "https://maps.google.com/maps?q=Kaalmegha%20Country%20Club%20and%20Resort%20Gazipur&z=13&output=embed";
 
   return (
-    <section id="location" aria-labelledby="location-title" className="border-t border-rule bg-paper">
-      <div className="mx-auto max-w-shell px-5 py-20 md:px-8 md:py-28 lg:px-10">
+    <section id="location" aria-labelledby="location-title" className="border-t border-rule bg-raised">
+      <div className="section-shell section-pad">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <p className="eyebrow flex items-center gap-3 text-soft">
+            <p className="rise eyebrow flex items-center gap-3 text-soft">
               <span aria-hidden="true" className="h-px w-7 bg-current opacity-50" />
               {pick(LOCATION.eyebrow, locale)}
             </p>
-            <h2 id="location-title" className="display-lg mt-5">
+            <h2 id="location-title" className="rise display-lg mt-5" style={{ animationDelay: "70ms" }}>
               {pick(LOCATION.title, locale)}
             </h2>
-            <p className="lede mt-5 max-w-[42ch] text-soft">{pick(LOCATION.body, locale)}</p>
+            <p className="rise lede mt-5 max-w-[42ch] text-soft" style={{ animationDelay: "130ms" }}>{pick(LOCATION.body, locale)}</p>
 
             <dl className="mt-9 space-y-6 border-t border-rule pt-7">
               <div>

@@ -268,6 +268,15 @@ export const FOOTER = {
   book: { en: "Reserve a villa", bn: "ভিলা রিজার্ভ করুন" },
   theForest: { en: "The forest", bn: "প্রকৃতি" },
   dining: { en: "Dining", bn: "খাবার" },
+  goodToKnow: { en: "Good to know", bn: "জেনে রাখুন" },
+  lateCheckout: {
+    en: "Late checkout BDT 5,000 per hour",
+    bn: "দেরিতে চেক-আউট ঘণ্টাপ্রতি ৫,০০০ টাকা",
+  },
+  capacityNote: {
+    en: "4-bedroom villas sleep 8, up to 12 · 3-bedroom sleep 6, up to 9",
+    bn: "৪ বেডরুমে ৮ জন, সর্বোচ্চ ১২ · ৩ বেডরুমে ৬ জন, সর্বোচ্চ ৯",
+  },
   ratesNote: {
     en: "Rates are per villa per night and exclude 10% service charge and 15% VAT on rent.",
     bn: "ভাড়া প্রতি ভিলা প্রতি রাতের; ১০% সার্ভিস চার্জ ও ভাড়ার ওপর ১৫% ভ্যাট আলাদা।",

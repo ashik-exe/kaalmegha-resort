@@ -17,9 +17,7 @@ export function Header() {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const lastY = useRef(0);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const overlayPage = pathname === "/";
@@ -30,10 +28,7 @@ export function Header() {
     const onScroll = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 28);
-        setHidden(y > 520 && y > lastY.current + 6);
-        lastY.current = y;
+        setScrolled(window.scrollY > 60);
         frame = 0;
       });
     };
@@ -68,22 +63,31 @@ export function Header() {
     setLocale(locale === "en" ? "bn" : "en");
   }, [locale, setLocale]);
 
-  const tone = lightSurface ? "text-[#f3eee3]" : "text-ink";
+  const tone = lightSurface ? "text-[#f7f2e7]" : "text-ink";
   const surface = lightSurface
-    ? "bg-gradient-to-b from-black/35 via-black/10 to-transparent border-transparent"
-    : "bg-paper/92 backdrop-blur-md border-rule";
+    ? "border-transparent bg-transparent"
+    : "border-rule bg-paper/[0.86] shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_10px_30px_-24px_rgba(10,20,14,0.45)] backdrop-blur-xl backdrop-saturate-150";
+
+  /* Controls sit over photography on the hero, so they carry their own scrim. */
+  const control = lightSurface
+    ? "border-white/35 bg-[#0a1410]/45 text-[#f9f4ea] hover:border-white/60 hover:bg-[#0a1410]/60"
+    : "border-rule bg-raised text-ink hover:border-bronze hover:text-clay";
 
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color,color] duration-500 ease-out-expo",
+          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,color,box-shadow,backdrop-filter] duration-[350ms] ease-luxe",
           surface,
           tone,
-          hidden && !open ? "-translate-y-full" : "translate-y-0",
         )}
       >
-        <div className="mx-auto flex h-[var(--header-h)] max-w-shell items-center justify-between gap-6 px-5 md:px-8 lg:px-10">
+        <div
+          className={cn(
+            "mx-auto flex max-w-shell items-center justify-between gap-6 px-5 transition-[height] duration-[350ms] ease-luxe md:px-8 lg:px-10",
+            scrolled ? "h-[var(--header-h-compact)]" : "h-[var(--header-h)]",
+          )}
+        >
           <Link
             href="/"
             className="flex items-center rounded-sm py-2"
@@ -115,18 +119,22 @@ export function Header() {
               type="button"
               onClick={switchLocale}
               aria-label={pick(HEADER.languageLabel, locale)}
-              className="rounded-full px-2 py-2 text-[0.6875rem] font-medium uppercase tracking-[0.14em] opacity-75 transition-opacity hover:opacity-100"
+              className={cn(
+                "flex h-10 items-center rounded-full border px-3.5 text-[0.6875rem] font-medium uppercase tracking-[0.14em] transition-colors duration-200",
+                control,
+              )}
             >
               {pick(HEADER.language, locale)}
             </button>
-
-            <span aria-hidden="true" className="hidden h-4 w-px bg-current opacity-20 sm:block" />
 
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={pick(HEADER.theme, locale)}
-              className="hidden h-9 w-9 items-center justify-center rounded-full border line-soft opacity-80 transition-opacity hover:opacity-100 sm:flex"
+              className={cn(
+                "hidden h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 sm:flex",
+                control,
+              )}
             >
               {theme === "light" ? (
                 <Moon className="h-[15px] w-[15px]" strokeWidth={1.5} />
@@ -135,7 +143,15 @@ export function Header() {
               )}
             </button>
 
-            <Link href="/booking" className="btn btn-linen ml-1 hidden h-10 min-h-0 px-5 text-[0.8125rem] lg:inline-flex">
+            <Link
+              href="/booking"
+              className={cn(
+                "ml-1 hidden h-10 min-h-0 items-center gap-2 rounded-full px-5 text-[0.8125rem] font-medium transition-colors duration-200 lg:inline-flex",
+                lightSurface
+                  ? "bg-[#f7f2e7] text-[#14201a] hover:bg-white"
+                  : "bg-ink text-paper hover:bg-clay hover:text-white",
+              )}
+            >
               {pick(HEADER.book, locale)}
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
             </Link>
@@ -145,7 +161,10 @@ export function Header() {
               onClick={() => setOpen(true)}
               aria-label={pick(HEADER.menu, locale)}
               aria-expanded={open}
-              className="ml-0.5 flex h-11 w-11 items-center justify-center rounded-full border line-soft lg:hidden"
+              className={cn(
+                "ml-0.5 flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-200 lg:hidden",
+                control,
+              )}
             >
               <span className="flex w-4 flex-col gap-[5px]">
                 <span className="h-px w-full bg-current" />

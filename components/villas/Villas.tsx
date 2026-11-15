@@ -23,7 +23,7 @@ function VillaCard({ villa }: { villa: Villa }) {
     <article className="group flex flex-col">
       <Link
         href={`/booking?villa=${villa.id}`}
-        className="block overflow-hidden bg-raised"
+        className="media-frame block border border-rule"
         tabIndex={-1}
         aria-hidden="true"
       >
@@ -36,7 +36,7 @@ function VillaCard({ villa }: { villa: Villa }) {
             height={500}
             loading="lazy"
             decoding="async"
-            className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.025]"
+            className="media-zoom aspect-[4/3] transform-gpu group-hover:scale-[1.03]"
           />
         </picture>
       </Link>
@@ -121,8 +121,8 @@ export function Villas() {
   );
 
   return (
-    <section id="villas" aria-labelledby="villas-title" className="border-t border-rule bg-paper">
-      <div className="mx-auto max-w-shell px-5 py-20 md:px-8 md:py-28 lg:px-10">
+    <section id="villas" aria-labelledby="villas-title" className="border-t border-rule bg-raised">
+      <div className="section-shell section-pad">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow flex items-center gap-3 text-soft">

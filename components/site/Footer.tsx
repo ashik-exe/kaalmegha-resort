@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { FOOTER, LOCATION, HEADER, pick } from "@/lib/content";
+import { FOOTER, LOCATION, pick } from "@/lib/content";
 import { useUi } from "@/components/site/Providers";
 import { Wordmark } from "@/components/site/Mark";
 import { RESORT_CONTACT } from "@/lib/resort";
@@ -13,7 +13,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-onforest/10 bg-forest text-onforest">
-      <div className="mx-auto max-w-shell px-5 py-16 md:px-8 md:py-20 lg:px-10">
+      <div className="section-shell py-16 md:py-24">
         <div className="flex flex-col gap-8 border-b border-onforest/15 pb-10 md:flex-row md:items-end md:justify-between">
           <div>
             <Wordmark />
@@ -32,22 +32,22 @@ export function Footer() {
             <h2 className="eyebrow opacity-65">{pick(FOOTER.stay, locale)}</h2>
             <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
               <li>
-                <a href="/#story" className="opacity-80 transition-opacity hover:opacity-100">
+                <a href="/#story" className="opacity-80 transition-colors duration-200 hover:text-[#d4a56a] hover:opacity-100">
                   {pick(FOOTER.theForest, locale)}
                 </a>
               </li>
               <li>
-                <a href="/#villas" className="opacity-80 transition-opacity hover:opacity-100">
+                <a href="/#villas" className="opacity-80 transition-colors duration-200 hover:text-[#d4a56a] hover:opacity-100">
                   {pick(FOOTER.allVillas, locale)}
                 </a>
               </li>
               <li>
-                <a href="/#dining" className="opacity-80 transition-opacity hover:opacity-100">
+                <a href="/#dining" className="opacity-80 transition-colors duration-200 hover:text-[#d4a56a] hover:opacity-100">
                   {pick(FOOTER.dining, locale)}
                 </a>
               </li>
               <li>
-                <Link href="/booking" className="opacity-80 transition-opacity hover:opacity-100">
+                <Link href="/booking" className="opacity-80 transition-colors duration-200 hover:text-[#d4a56a] hover:opacity-100">
                   {pick(FOOTER.book, locale)}
                 </Link>
               </li>
@@ -79,7 +79,7 @@ export function Footer() {
                 <li key={number}>
                   <a
                     href={`tel:+88${number}`}
-                    className="num opacity-80 transition-opacity hover:opacity-100"
+                    className="num opacity-80 transition-colors duration-200 hover:text-[#d4a56a] hover:opacity-100"
                   >
                     +880 {number.slice(0, 4)} {number.slice(4)}
                   </a>
@@ -88,7 +88,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${email}`}
-                  className="underline decoration-onforest/25 underline-offset-4 opacity-80 transition-opacity hover:opacity-100"
+                  className="underline decoration-onforest/25 underline-offset-4 opacity-80 transition-colors duration-200 hover:text-[#d4a56a] hover:opacity-100"
                 >
                   {email}
                 </a>
@@ -97,11 +97,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="eyebrow opacity-50">{pick(HEADER.hotline, locale)}</h2>
-            <p className="mt-4 max-w-[30ch] text-[0.8125rem] leading-relaxed opacity-75">
-              {pick(FOOTER.ratesNote, locale)}
-            </p>
-            <p className="mt-3 text-[0.8125rem] opacity-75">{pick(LOCATION.hours, locale)}</p>
+            <h2 className="eyebrow opacity-65">{pick(FOOTER.goodToKnow, locale)}</h2>
+            <ul className="mt-4 max-w-[32ch] space-y-2.5 text-[0.8125rem] leading-relaxed opacity-75">
+              <li>{pick(LOCATION.hours, locale)}</li>
+              <li>{pick(FOOTER.lateCheckout, locale)}</li>
+              <li>{pick(FOOTER.capacityNote, locale)}</li>
+              <li>{pick(FOOTER.ratesNote, locale)}</li>
+            </ul>
           </div>
         </div>
 

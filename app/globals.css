@@ -6,33 +6,43 @@
    Design tokens — "Linen" (day) and "Nightfall" (atmospheric dark)
 ------------------------------------------------------------------- */
 :root {
-  --paper: 242 238 229;
-  --raised: 250 247 240;
-  --ink: 22 32 27;
-  --ink-soft: 85 97 90;
-  --ink-faint: 96 105 99;
-  --rule: 217 210 195;
-  --forest: 21 39 30;
-  --on-forest: 239 234 224;
-  --clay: 150 89 58;
+  /* Warm limestone ground, ivory cards, sal-forest ink. */
+  --paper: 246 243 236;
+  --raised: 252 251 248;
+  --sand: 240 234 222;
+  --ink: 22 33 27;
+  --ink-soft: 74 88 79;
+  --ink-faint: 90 104 96;
+  --rule: 226 220 208;
+  --forest: 20 32 25;
+  --on-forest: 243 238 228;
+  --clay: 139 94 42;
+  --bronze: 154 107 50;
+  --amber: 180 123 56;
   --moss: 76 99 85;
 
   --font-display: var(--font-display-en);
   --font-sans: var(--font-sans-en);
 
   --header-h: 76px;
+  --header-h-compact: 64px;
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
-  --paper: 16 22 19;
-  --raised: 23 32 27;
-  --ink: 236 232 221;
-  --ink-soft: 166 176 166;
-  --ink-faint: 127 137 129;
-  --rule: 43 53 46;
-  --forest: 11 19 16;
-  --on-forest: 233 229 218;
-  --clay: 201 145 107;
+  /* Forest obsidian, moss-slate cards, champagne accents. */
+  --paper: 15 22 18;
+  --raised: 23 33 27;
+  --sand: 26 38 31;
+  --ink: 242 237 228;
+  --ink-soft: 172 184 174;
+  --ink-faint: 155 168 157;
+  --rule: 48 62 52;
+  --forest: 10 17 14;
+  --on-forest: 242 237 228;
+  --clay: 212 165 106;
+  --bronze: 212 165 106;
+  --amber: 196 148 92;
   --moss: 139 163 148;
   color-scheme: dark;
 }
@@ -51,8 +61,9 @@ html {
 
 /* Anchored sections must land below the fixed header, not under it. */
 section[id] {
-  scroll-margin-top: calc(var(--header-h) + 16px);
+  scroll-margin-top: calc(var(--header-h) + 12px);
 }
+
 
 body {
   background: rgb(var(--paper));
@@ -297,6 +308,75 @@ html[lang="bn"] .villa-feature {
     opacity: 0.45;
     cursor: pointer;
   }
+}
+
+@layer components {
+  /* One container and one vertical rhythm for every band on the page. */
+  .section-shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1320px;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .section-shell { padding-inline: 2rem; }
+  }
+  @media (min-width: 1024px) {
+    .section-shell { padding-inline: 2.5rem; }
+  }
+
+  .section-pad {
+    padding-block: 5rem;
+  }
+  @media (min-width: 768px) {
+    .section-pad { padding-block: 7rem; }
+  }
+  @media (min-width: 1024px) {
+    .section-pad { padding-block: 8rem; }
+  }
+
+  .media-frame {
+    position: relative;
+    overflow: hidden;
+    background: rgb(var(--sand));
+  }
+
+  .media-zoom {
+    width: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-luxe), filter 700ms var(--ease-luxe);
+    will-change: transform;
+  }
+
+  .group:hover .media-zoom,
+  .group:focus-visible .media-zoom {
+    transform: scale(1.03);
+  }
+
+  .hairline {
+    border-color: rgb(var(--rule));
+  }
+
+  .card-surface {
+    background: rgb(var(--raised));
+    border: 1px solid rgb(var(--rule));
+  }
+}
+
+/* Non-blocking entrance: CSS only, so it never gates content on JS. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise-in 900ms var(--ease-luxe) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

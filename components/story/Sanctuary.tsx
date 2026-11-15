@@ -20,7 +20,7 @@ export function Sanctuary() {
 
   return (
     <section id="story" aria-labelledby="story-title" className="border-t border-rule bg-paper">
-      <div className="mx-auto max-w-shell px-5 py-20 md:px-8 md:py-28 lg:px-10">
+      <div className="section-shell section-pad">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <motion.p {...rise(0)} className="eyebrow flex items-center gap-3 text-soft">
@@ -53,46 +53,49 @@ export function Sanctuary() {
             </motion.dl>
           </div>
 
-          <motion.figure {...rise(0.1)} className="relative lg:col-span-7 lg:pl-6">
-            <div className="relative overflow-hidden bg-raised">
-              <picture>
-                <source srcSet="/media/story/lawn.webp" type="image/webp" />
-                <img
-                  src="/media/story/lawn.jpg"
-                  alt={
-                    locale === "bn"
-                      ? "শালগাছের সারির দিকে তাক করা ভিলার লন ও খোলা বারান্দা"
-                      : "A villa lawn and open veranda looking toward the sal line"
-                  }
-                  width={1200}
-                  height={800}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[5/4] w-full object-cover md:aspect-[4/3]"
-                />
-              </picture>
+          <motion.figure {...rise(0.1)} className="lg:col-span-7 lg:pl-6">
+            {/* Overlay is positioned against the image, never the caption. */}
+            <div className="relative pb-0 md:pb-10">
+              <div className="media-frame relative border border-rule">
+                <picture>
+                  <source srcSet="/media/story/lawn.webp" type="image/webp" />
+                  <img
+                    src="/media/story/lawn.jpg"
+                    alt={
+                      locale === "bn"
+                        ? "শালগাছের সারির দিকে তাক করা ভিলার লন ও খোলা বারান্দা"
+                        : "A villa lawn and open veranda looking toward the sal line"
+                    }
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[5/4] w-full object-cover md:aspect-[4/3]"
+                  />
+                </picture>
+              </div>
+
+              <div className="absolute -bottom-8 left-0 hidden w-[44%] overflow-hidden border-[10px] border-paper bg-raised shadow-[0_18px_40px_-28px_rgba(12,22,16,0.55)] md:block md:-bottom-10">
+                <picture>
+                  <source srcSet="/media/story/terrace.webp" type="image/webp" />
+                  <img
+                    src="/media/story/terrace.jpg"
+                    alt={
+                      locale === "bn"
+                        ? "বাগানের দিকে খোলা কাঠের বারান্দা"
+                        : "A timber veranda opening onto the garden"
+                    }
+                    width={900}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </picture>
+              </div>
             </div>
 
-            <div className="absolute -bottom-10 left-0 hidden w-[42%] overflow-hidden border-[10px] border-paper bg-raised md:block lg:-left-8">
-              <picture>
-                <source srcSet="/media/story/terrace.webp" type="image/webp" />
-                <img
-                  src="/media/story/terrace.jpg"
-                  alt={
-                    locale === "bn"
-                      ? "বাগানের দিকে খোলা কাঠের বারান্দা"
-                      : "A timber veranda opening onto the garden"
-                  }
-                  width={900}
-                  height={600}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              </picture>
-            </div>
-
-            <figcaption className="caption mt-4 max-w-[46ch] text-faint md:mt-5">
+            <figcaption className="caption mt-4 max-w-[46ch] text-soft md:mt-14">
               {pick(STORY.caption, locale)}
             </figcaption>
           </motion.figure>
