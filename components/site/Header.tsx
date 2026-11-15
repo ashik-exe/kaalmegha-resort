@@ -70,7 +70,7 @@ export function Header() {
 
   /* Controls sit over photography on the hero, so they carry their own scrim. */
   const control = lightSurface
-    ? "border-white/35 bg-[#0a1410]/45 text-[#f9f4ea] hover:border-white/60 hover:bg-[#0a1410]/60"
+    ? "border-[rgba(255,255,255,0.22)] bg-[rgba(15,22,18,0.65)] text-[#f9f4ea] hover:border-[rgba(255,255,255,0.45)] hover:bg-[rgba(15,22,18,0.82)]"
     : "border-rule bg-raised text-ink hover:border-bronze hover:text-clay";
 
   return (
@@ -120,7 +120,7 @@ export function Header() {
               onClick={switchLocale}
               aria-label={pick(HEADER.languageLabel, locale)}
               className={cn(
-                "flex h-10 items-center rounded-full border px-3.5 text-[0.6875rem] font-medium uppercase tracking-[0.14em] transition-colors duration-200",
+                "flex h-10 min-w-[62px] items-center justify-center rounded-full border px-3.5 text-[0.75rem] font-medium tracking-[0.06em] transition-colors duration-200",
                 control,
               )}
             >
@@ -146,10 +146,10 @@ export function Header() {
             <Link
               href="/booking"
               className={cn(
-                "ml-1 hidden h-10 min-h-0 items-center gap-2 rounded-full px-5 text-[0.8125rem] font-medium transition-colors duration-200 lg:inline-flex",
+                "ml-1 hidden h-10 min-h-0 items-center gap-2 rounded-full border px-5 text-[0.8125rem] font-medium transition-colors duration-300 ease-luxe lg:inline-flex",
                 lightSurface
-                  ? "bg-[#f7f2e7] text-[#14201a] hover:bg-white"
-                  : "bg-ink text-paper hover:bg-clay hover:text-white",
+                  ? "border-[rgba(246,243,236,0.28)] bg-[rgba(246,243,236,0.12)] text-[#f7f2e7] hover:border-[rgba(246,243,236,0.5)] hover:bg-[rgba(246,243,236,0.2)]"
+                  : "border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper",
               )}
             >
               {pick(HEADER.book, locale)}
