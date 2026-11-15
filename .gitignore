@@ -32,3 +32,8 @@ dist-ssr
 *.tsbuildinfo
 .vercel
 .env*
+.audit
+
+# Next.js build output
+.next/
+out/
