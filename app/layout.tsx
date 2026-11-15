@@ -3,6 +3,7 @@ import "./globals.css";
 import { anekBangla, instrumentSans, newsreader, notoSerifBengali } from "./fonts";
 import { Providers } from "@/components/site/Providers";
 import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.kaalmegha.com"),
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <Header />
           <main id="main">{children}</main>
+          <Footer />
         </Providers>
       </body>
     </html>

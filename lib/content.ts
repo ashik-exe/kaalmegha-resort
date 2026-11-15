@@ -7,6 +7,9 @@ export const pick = (value: Bi, locale: Locale) => value[locale];
 export const NAV_LINKS: { href: string; label: Bi }[] = [
   { href: "#story", label: { en: "The forest", bn: "প্রকৃতি" } },
   { href: "#villas", label: { en: "Villas", bn: "ভিলা" } },
+  { href: "#experiences", label: { en: "Experiences", bn: "অভিজ্ঞতা" } },
+  { href: "#dining", label: { en: "Dining", bn: "খাবার" } },
+  { href: "#location", label: { en: "Location", bn: "অবস্থান" } },
 ];
 
 export const HEADER = {
@@ -173,6 +176,10 @@ export const BOOKING = {
     en: "Check-out must be after check-in.",
     bn: "চেক-আউট চেক-ইনের পরে হতে হবে।",
   },
+  sendError: {
+    en: "We could not send the request. Please call reservations.",
+    bn: "অনুরোধ পাঠানো যায়নি। অনুগ্রহ করে রিজার্ভেশনে ফোন করুন।",
+  },
 };
 
 /** "LUXURY - 3 (Villa Serenity)" -> "Luxury 3 (Villa Serenity)". */
@@ -183,3 +190,90 @@ export const prettyVillaName = (raw: string) =>
     .trim()
     .toLowerCase()
     .replace(/\b\w/g, (character) => character.toUpperCase());
+
+export const EXPERIENCES = {
+  eyebrow: { en: "Experiences", bn: "অভিজ্ঞতা" },
+  title: {
+    en: "The grounds, from dawn to after dark.",
+    bn: "ভোর থেকে রাত—চত্বরের সবকিছু।",
+  },
+  body: {
+    en: "Six things to do within walking distance of the villas. Bicycles, the lake and the forest trails need no booking.",
+    bn: "ভিলার হাঁটা-দূরত্বেই ছয়টি আয়োজন। সাইকেল, লেক আর বনের পথের জন্য আগে থেকে কিছু বলতে হয় না।",
+  },
+  also: {
+    en: "Also on the grounds",
+    bn: "এছাড়াও রয়েছে",
+  },
+  alsoItems: {
+    en: ["Horse riding", "Fishing on the lake", "Archery range", "Golf putting green"],
+    bn: ["ঘোড়সওয়ারি", "লেকে মাছ ধরা", "আর্চারি রেঞ্জ", "গলফ পাটিং গ্রিন"],
+  },
+  included: { en: "Included with the villa", bn: "ভিলার সঙ্গে অন্তর্ভুক্ত" },
+};
+
+export const DINING = {
+  eyebrow: { en: "Dining", bn: "খাবার" },
+  title: {
+    en: "Three menus, three courses, three packages.",
+    bn: "তিন মেনু, তিন কোর্স, তিনটি প্যাকেজ।",
+  },
+  body: {
+    en: "Breakfast, lunch and dinner are set per package. Menus move with the season — tell the desk about allergies when you book.",
+    bn: "প্রতিটি প্যাকেজে সকাল, দুপুর ও রাতের খাবার নির্ধারিত। ঋতু অনুযায়ী মেনু বদলায়—বুকিংয়ের সময় অ্যালার্জির কথা জানিয়ে দিন।",
+  },
+  package: { en: "Package", bn: "প্যাকেজ" },
+  cuisines: { en: "Cuisines", bn: "মেনু" },
+  courses: { en: "Courses", bn: "কোর্স" },
+  priceNote: {
+    en: "Package pricing basis is confirmed by the reservations desk at booking.",
+    bn: "প্যাকেজের মূল্যের ভিত্তি বুকিংয়ের সময় রিজার্ভেশন ডেস্ক নিশ্চিত করে।",
+  },
+  openMenu: { en: "View the menu", bn: "মেনু দেখুন" },
+  closeMenu: { en: "Hide the menu", bn: "মেনু লুকান" },
+  breakfast: { en: "Breakfast", bn: "সকাল" },
+  lunch: { en: "Lunch", bn: "দুপুর" },
+  dinner: { en: "Dinner", bn: "রাত" },
+  book: { en: "Add dining when you book", bn: "বুকিংয়ের সময় খাবার যোগ করুন" },
+};
+
+export const LOCATION = {
+  eyebrow: { en: "Location", bn: "অবস্থান" },
+  title: { en: "Talepabad, Gazipur.", bn: "তালেবাবাদ, গাজীপুর।" },
+  body: {
+    en: "Forty-one kilometres north of Dhaka airport. The resort sits at Talepabad; reservations and corporate bookings are handled from Gulshan.",
+    bn: "ঢাকা বিমানবন্দর থেকে একচল্লিশ কিলোমিটার উত্তরে। রিসোর্ট তালেবাবাদে; রিজার্ভেশন ও কর্পোরেট বুকিং গুলশান থেকে।",
+  },
+  resortOffice: { en: "Resort", bn: "রিসোর্ট" },
+  headOffice: { en: "Dhaka office", bn: "ঢাকা অফিস" },
+  reservations: { en: "Reservations", bn: "রিজার্ভেশন" },
+  directions: { en: "Open in Maps", bn: "ম্যাপে দেখুন" },
+  email: { en: "Email", bn: "ইমেইল" },
+  hours: {
+    en: "Check-in 1:00 PM · Check-out 11:00 AM",
+    bn: "চেক-ইন দুপুর ১:০০টা · চেক-আউট সকাল ১১:০০টা",
+  },
+  mapTitle: { en: "Map of Kaalmegha Country Club & Resort", bn: "কালমেঘা কান্ট্রি ক্লাব অ্যান্ড রিসোর্টের ম্যাপ" },
+};
+
+export const FOOTER = {
+  tagline: {
+    en: "Eleven villas in a sal forest, north of Dhaka.",
+    bn: "ঢাকার উত্তরে শালবনের ভেতরে এগারোটি ভিলা।",
+  },
+  stay: { en: "Stay", bn: "থাকুন" },
+  visit: { en: "Visit", bn: "ঠিকানা" },
+  contact: { en: "Contact", bn: "যোগাযোগ" },
+  allVillas: { en: "All eleven villas", bn: "সব এগারোটি ভিলা" },
+  book: { en: "Reserve a villa", bn: "ভিলা রিজার্ভ করুন" },
+  theForest: { en: "The forest", bn: "প্রকৃতি" },
+  dining: { en: "Dining", bn: "খাবার" },
+  ratesNote: {
+    en: "Rates are per villa per night and exclude 10% service charge and 15% VAT on rent.",
+    bn: "ভাড়া প্রতি ভিলা প্রতি রাতের; ১০% সার্ভিস চার্জ ও ভাড়ার ওপর ১৫% ভ্যাট আলাদা।",
+  },
+  rights: {
+    en: "Kaalmegha Country Club & Resort. All rights reserved.",
+    bn: "কালমেঘা কান্ট্রি ক্লাব অ্যান্ড রিসোর্ট। সর্বস্বত্ব সংরক্ষিত।",
+  },
+};

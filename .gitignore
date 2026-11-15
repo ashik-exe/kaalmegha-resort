@@ -37,3 +37,6 @@ dist-ssr
 # Next.js build output
 .next/
 out/
+
+# keep the documented template
+!.env.example
