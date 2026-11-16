@@ -106,7 +106,7 @@ export function BookingFlow() {
   if (reference) {
     const remaining = total - deposit;
     return (
-      <div className="mx-auto max-w-shell px-5 py-20 md:px-8 md:py-28 lg:px-10">
+      <div className="section-shell section-pad">
         <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-20">
           <div>
             <p className="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-onforest">
@@ -198,7 +198,7 @@ export function BookingFlow() {
   }
 
   return (
-    <div className="mx-auto max-w-shell px-5 py-16 md:px-8 md:py-24 lg:px-10">
+    <div className="section-shell py-16 md:py-24">
       <div className="max-w-[46ch]">
         <Link
           href="/"

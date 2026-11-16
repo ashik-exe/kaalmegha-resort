@@ -23,19 +23,19 @@ export function Experiences() {
   );
 
   return (
-    <section id="experiences" aria-labelledby="experiences-title" className="border-t border-rule bg-raised">
-      <div className="mx-auto max-w-shell px-5 py-20 md:px-8 md:py-28 lg:px-10">
+    <section id="experiences" aria-labelledby="experiences-title" className="border-t border-rule bg-sand">
+      <div className="section-shell section-pad">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow flex items-center gap-3 text-soft">
+            <p className="rise eyebrow flex items-center gap-3 text-soft">
               <span aria-hidden="true" className="h-px w-7 bg-current opacity-50" />
               {pick(EXPERIENCES.eyebrow, locale)}
             </p>
-            <h2 id="experiences-title" className="display-lg mt-5">
+            <h2 id="experiences-title" className="rise display-lg mt-5" style={{ animationDelay: "70ms" }}>
               {pick(EXPERIENCES.title, locale)}
             </h2>
           </div>
-          <p className="lede max-w-[38ch] text-soft lg:col-span-5 lg:pb-2">
+          <p className="rise lede max-w-[38ch] text-soft lg:col-span-5 lg:pb-2" style={{ animationDelay: "130ms" }}>
             {pick(EXPERIENCES.body, locale)}
           </p>
         </div>
@@ -46,8 +46,8 @@ export function Experiences() {
             const title = locale === "bn" && bn ? bn.title : item.title;
             const description = locale === "bn" && bn ? bn.description : item.description;
             return (
-              <li key={item.id} className="flex items-start gap-5 sm:gap-6">
-                <div className="w-[124px] shrink-0 overflow-hidden bg-paper sm:w-[168px] lg:w-[188px]">
+              <li key={item.id} className="group flex items-start gap-5 sm:gap-6">
+                <div className="media-frame w-[124px] shrink-0 border border-rule sm:w-[168px] lg:w-[188px]">
                   <picture>
                     <source srcSet={`/media/amenities/${item.id}.webp`} type="image/webp" />
                     <img
@@ -57,14 +57,14 @@ export function Experiences() {
                       height={240}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[4/3] w-full object-cover"
+                      className="media-zoom aspect-[4/3]"
                     />
                   </picture>
                 </div>
                 <div className="min-w-0 pt-1">
-                  <p className="meta text-faint">{item.category}</p>
+                  <p className="meta text-clay/90">{item.category}</p>
                   <h3 className="display-md mt-1.5 !text-[1.25rem] sm:!text-[1.4rem]">{title}</h3>
-                  <p className="mt-2 max-w-[34ch] text-[0.875rem] leading-relaxed text-soft">
+                  <p className="mt-2 max-w-[34ch] text-[0.9375rem] leading-relaxed text-soft">
                     {description}
                   </p>
                 </div>

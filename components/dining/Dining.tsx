@@ -20,18 +20,18 @@ export function Dining() {
 
   return (
     <section id="dining" aria-labelledby="dining-title" className="border-t border-rule bg-paper">
-      <div className="mx-auto max-w-shell px-5 py-20 md:px-8 md:py-28 lg:px-10">
+      <div className="section-shell section-pad">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow flex items-center gap-3 text-soft">
+            <p className="rise eyebrow flex items-center gap-3 text-soft">
               <span aria-hidden="true" className="h-px w-7 bg-current opacity-50" />
               {pick(DINING.eyebrow, locale)}
             </p>
-            <h2 id="dining-title" className="display-lg mt-5">
+            <h2 id="dining-title" className="rise display-lg mt-5" style={{ animationDelay: "70ms" }}>
               {pick(DINING.title, locale)}
             </h2>
           </div>
-          <p className="lede max-w-[40ch] text-soft lg:col-span-5 lg:pb-2">
+          <p className="rise lede max-w-[40ch] text-soft lg:col-span-5 lg:pb-2" style={{ animationDelay: "130ms" }}>
             {pick(DINING.body, locale)}
           </p>
         </div>
@@ -74,7 +74,9 @@ export function Dining() {
               )}
             >
               {locale === "bn" ? item.tierNameBn : item.tierName}
-              <span className="ml-2 opacity-70">{item.formattedPrice}</span>
+              <span className={cn("num ml-2", packageId === item.id ? "opacity-80" : "text-soft")}>
+                {item.formattedPrice}
+              </span>
             </button>
           ))}
         </div>
@@ -84,7 +86,7 @@ export function Dining() {
             <p className="display-md">
               {locale === "bn" ? pkg.taglineBn : pkg.tagline}
             </p>
-            <p className="caption mt-4 max-w-[38ch] text-faint">{pkg.pricingNotice}</p>
+            <p className="caption mt-4 max-w-[38ch] text-soft">{pkg.pricingNotice}</p>
             {pkg.badge && (
               <p className="meta mt-5 inline-block rounded-full border border-clay/40 px-3 py-1.5 text-clay">
                 {pkg.badge}
@@ -133,9 +135,9 @@ export function Dining() {
                   <p className="meta text-clay">
                     {locale === "bn" ? course.courseNameBn : course.courseName}
                   </p>
-                  <ul className="mt-3 space-y-2 border-t border-rule pt-3">
+                  <ul className="mt-3 space-y-2.5 border-t border-rule pt-3.5">
                     {course.items.map((item) => (
-                      <li key={item} className="text-[0.8125rem] leading-relaxed text-soft">
+                      <li key={item} className="text-[0.875rem] leading-relaxed text-soft">
                         {item}
                       </li>
                     ))}

@@ -30,8 +30,8 @@ export const HEADER = {
 
 export const HERO = {
   eyebrow: {
-    en: "Country Club & Resort · Sreepur, Gazipur",
-    bn: "কান্ট্রি ক্লাব অ্যান্ড রিসোর্ট · শ্রীপুর, গাজীপুর",
+    en: "Sreepur, Gazipur · 41 km from Dhaka",
+    bn: "শ্রীপুর, গাজীপুর · ঢাকা থেকে ৪১ কিমি",
   },
   titleLead: { en: "Eleven villas,", bn: "শালবনের আড়ালে" },
   titleTail: { en: "held by a sal forest.", bn: "এগারোটি ভিলা।" },
@@ -58,7 +58,22 @@ export const HERO = {
     bn: "শালগাছের ছায়ায় কালমেঘার একটি ভিলা ও লন",
   },
   scroll: { en: "Into the forest", bn: "প্রকৃতির ভেতরে" },
-  checkNote: { en: "Check-in 1 PM · Check-out 11 AM", bn: "চেক-ইন দুপুর ১টা · চেক-আউট সকাল ১১টা" },
+  checkNote: {
+    en: "Check-in 1:00 PM · Check-out 11:00 AM",
+    bn: "চেক-ইন দুপুর ১:০০টা · চেক-আউট সকাল ১১:০০টা",
+  },
+  selectDate: { en: "Select date", bn: "তারিখ বাছুন" },
+  noDates: { en: "Add dates", bn: "তারিখ দিন" },
+  calendar: { en: "Choose your dates", bn: "তারিখ বেছে নিন" },
+  prevMonth: { en: "Previous month", bn: "আগের মাস" },
+  nextMonth: { en: "Next month", bn: "পরের মাস" },
+  concierge: { en: "Concierge", bn: "কনসিয়ার্জ" },
+  fewerGuests: { en: "Fewer guests", bn: "অতিথি কমান" },
+  moreGuests: { en: "More guests", bn: "অতিথি বাড়ান" },
+  guestNote: {
+    en: "Each villa sleeps up to eight. The desk arranges extra beds for larger groups.",
+    bn: "প্রতিটি ভিলায় আট জন পর্যন্ত থাকতে পারেন। বড় দলের জন্য ডেস্ক অতিরিক্ত বিছানার ব্যবস্থা করে।",
+  },
 };
 
 export const BOOKING_PARAMS = ["checkin", "checkout", "guests"] as const;
@@ -268,6 +283,15 @@ export const FOOTER = {
   book: { en: "Reserve a villa", bn: "ভিলা রিজার্ভ করুন" },
   theForest: { en: "The forest", bn: "প্রকৃতি" },
   dining: { en: "Dining", bn: "খাবার" },
+  goodToKnow: { en: "Good to know", bn: "জেনে রাখুন" },
+  lateCheckout: {
+    en: "Late checkout BDT 5,000 per hour",
+    bn: "দেরিতে চেক-আউট ঘণ্টাপ্রতি ৫,০০০ টাকা",
+  },
+  capacityNote: {
+    en: "4-bedroom villas sleep 8, up to 12 · 3-bedroom sleep 6, up to 9",
+    bn: "৪ বেডরুমে ৮ জন, সর্বোচ্চ ১২ · ৩ বেডরুমে ৬ জন, সর্বোচ্চ ৯",
+  },
   ratesNote: {
     en: "Rates are per villa per night and exclude 10% service charge and 15% VAT on rent.",
     bn: "ভাড়া প্রতি ভিলা প্রতি রাতের; ১০% সার্ভিস চার্জ ও ভাড়ার ওপর ১৫% ভ্যাট আলাদা।",
